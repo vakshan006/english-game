@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tri-Lingua Empire</title>
+    <!-- Modern Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Persistent Top Header (Resources) -->
+        <header id="top-header" class="hidden">
+            <div class="user-profile">
+                <div class="avatar" id="player-avatar">👤</div>
+                <div class="user-info">
+                    <span id="player-name">Player</span>
+                    <span id="player-level" class="level-badge">Lvl 1</span>
+                </div>
+            </div>
+            <div class="resource-bar">
+                <div class="resource" title="XP"><span class="icon">⭐</span> <span id="res-xp">0</span>/<span id="res-xp-max">100</span></div>
+                <div class="resource" title="Wood"><span class="icon">🪵</span> <span id="res-wood">0</span></div>
+                <div class="resource" title="Stone"><span class="icon">🪨</span> <span id="res-stone">0</span></div>
+                <div class="resource" title="Gold"><span class="icon">🪙</span> <span id="res-gold">0</span></div>
+                <div class="resource" title="Knowledge Gems"><span class="icon">💎</span> <span id="res-gems">0</span></div>
+                <button id="btn-settings" class="btn-icon" title="Switch Student">⚙️</button>
+            </div>
+        </header>
+
+        <!-- 1. Start / Registration Screen -->
+        <section id="screen-start" class="screen active glass-panel">
+            <div class="title-container">
+                <h1 class="logo-text">Tri-Lingua <span class="accent">Empire</span></h1>
+                <p class="tagline">"Build Your Knowledge, Build Your Empire"</p>
+            </div>
+            <div class="registration-form">
+                <input type="text" id="input-name" placeholder="Enter your Name" autocomplete="off" />
+                <select id="select-grade">
+                    <option value="1">Grade 1 (Foundation)</option>
+                    <option value="2">Grade 2 (Foundation)</option>
+                    <option value="3">Grade 3 (Foundation)</option>
+                    <option value="4">Grade 4 (Primary)</option>
+                    <option value="5">Grade 5 (Primary)</option>
+                </select>
+                <div class="avatar-selection">
+                    <p>Choose Avatar:</p>
+                    <div class="avatars">
+                        <span class="avatar-option selected" data-avatar="🧙‍♂️">🧙‍♂️</span>
+                        <span class="avatar-option" data-avatar="🧝‍♀️">🧝‍♀️</span>
+                        <span class="avatar-option" data-avatar="🤴">🤴</span>
+                        <span class="avatar-option" data-avatar="👸">👸</span>
+                        <span class="avatar-option" data-avatar="🦸‍♂️">🦸‍♂️</span>
+                        <span class="avatar-option" data-avatar="🦸‍♀️">🦸‍♀️</span>
+                        <span class="avatar-option" data-avatar="👩‍🚀">👩‍🚀</span>
+                        <span class="avatar-option" data-avatar="👨‍🚀">👨‍🚀</span>
+                        <span class="avatar-option" data-avatar="🦁">🦁</span>
+                        <span class="avatar-option" data-avatar="🦊">🦊</span>
+                        <span class="avatar-option" data-avatar="🐻">🐻</span>
+                        <span class="avatar-option" data-avatar="🐼">🐼</span>
+                    </div>
+                </div>
+                <button id="btn-start" class="btn-primary glow-effect">Enter Kingdom</button>
+            </div>
+        </section>
+
+        <!-- 2. Empire Dashboard -->
+        <section id="screen-empire" class="screen hidden">
+            <div class="empire-layout">
+                <div class="sidebar glass-panel">
+                    <h2>Empire Actions</h2>
+                    <button id="btn-battle" class="btn-action battle-btn">⚔️ Start Learning (Battle)</button>
+                    <div class="building-menu">
+                        <h3>Construct / Upgrade</h3>
+                        <div class="building-card" id="bldg-library" data-type="library">
+                            <div class="bldg-icon">🏛️</div>
+                            <div class="bldg-info">
+                                <h4>Academy</h4>
+                                <p class="bldg-level">Level: <span class="val">0</span></p>
+                                <p class="cost">Cost: 10🪵, 5🪨</p>
+                            </div>
+                            <button class="btn-upgrade">Build</button>
+                        </div>
+                        <div class="building-card" id="bldg-farm" data-type="farm">
+                            <div class="bldg-icon">🌾</div>
+                            <div class="bldg-info">
+                                <h4>Farm</h4>
+                                <p class="bldg-level">Level: <span class="val">0</span></p>
+                                <p class="cost">Cost: 5🪵</p>
+                            </div>
+                            <button class="btn-upgrade">Build</button>
+                        </div>
+                        <div class="building-card" id="bldg-mine" data-type="mine">
+                            <div class="bldg-icon">⛏️</div>
+                            <div class="bldg-info">
+                                <h4>Mine</h4>
+                                <p class="bldg-level">Level: <span class="val">0</span></p>
+                                <p class="cost">Cost: 20🪵, 10🪨</p>
+                            </div>
+                            <button class="btn-upgrade">Build</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-area">
+                    <!-- Visual representation of the empire -->
+                    <div class="empire-map">
+                        <div class="map-slot center-slot" id="slot-library">
+                            <div class="plot"></div>
+                            <div class="building-visual hidden">🏛️</div>
+                        </div>
+                        <div class="map-slot side-slot left-slot" id="slot-farm">
+                            <div class="plot"></div>
+                            <div class="building-visual hidden">🌾</div>
+                        </div>
+                        <div class="map-slot side-slot right-slot" id="slot-mine">
+                            <div class="plot"></div>
+                            <div class="building-visual hidden">⛏️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Question Battle Screen -->
+        <section id="screen-battle" class="screen hidden glass-panel">
+            <div class="battle-header">
+                <button id="btn-flee" class="btn-secondary">🏳️ Retreat</button>
+                <div class="enemy-info">
+                    <h2 id="battle-grade-title">Knowledge Challenge!</h2>
+                    <div class="battle-progress">
+                        <div id="battle-progress-bar" style="width: 0%"></div>
+                    </div>
+                    <div class="battle-stats">
+                        <p>Question <span id="current-q-num">1</span> / <span id="total-q-num">10</span></p>
+                        <p class="battle-timer" id="battle-timer">⏱️ 05:00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="question-container" class="battle-card">
+                <h3 id="question-text">Loading question...</h3>
+                <div id="question-media" class="media-container"></div>
+                <div id="options-container" class="options-grid">
+                    <!-- Options injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Battle Result Summary -->
+        <section id="screen-result" class="screen hidden glass-panel">
+            <h2 class="victory-text">Battle Complete!</h2>
+            
+            <div class="review-section">
+                <h3>Question Review:</h3>
+                <div id="review-list" class="review-list">
+                    <!-- Review items injected here -->
+                </div>
+            </div>
+
+            <div class="result-stats">
+                <h3>Total Loot Earned:</h3>
+                <div class="loot-grid" id="total-loot-grid">
+                    <!-- Loot injected here -->
+                </div>
+                <p id="levelup-msg" class="hidden glow-text">🎉 You Leveled Up! 🎉</p>
+            </div>
+            <button id="btn-return-empire" class="btn-primary glow-effect">Return to Empire</button>
+        </section>
+
+        <!-- 5. Settings / User Selection Screen -->
+        <section id="screen-settings" class="screen hidden glass-panel">
+            <div class="battle-header">
+                <button id="btn-back-settings" class="btn-secondary">⬅️ Back</button>
+                <div class="enemy-info">
+                    <h2>Empire Settings</h2>
+                </div>
+            </div>
+            
+            <div class="settings-layout">
+                <div class="settings-sidebar">
+                    <h3>Global Preferences</h3>
+                    <div class="setting-row">
+                        <span>Background Music</span>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-bgm" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <span>Sound Effects</span>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-sfx" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--error);">Danger Zone</h3>
+                    <button id="btn-reset-all" class="btn-secondary" style="border-color: var(--error); color: #fca5a5; width: 100%;">🧨 Reset All Data</button>
+                </div>
+                
+                <div class="user-list-container">
+                    <h3>Switch Student</h3>
+                    <div id="user-list" class="user-list">
+                        <!-- User profiles injected here -->
+                    </div>
+                    <button id="btn-new-student" class="btn-primary glow-effect" style="margin-top: 2rem;">+ New Student</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
